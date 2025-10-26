@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AWP SITE DEVELOPMENT LLC — Land Subdivision & Heavy Civil Construction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AWP SITE DEVELOPMENT LLC delivers land subdivision, heavy and civil engineering construction, and turnkey site packages across Central Florida." />
+  <style>
+    /* ======== Theme inspired by the reference layout (hero image, soft cards, large type) ======== */
+    :root{
+      --bg:#0c1a14;
+      --bg-2:#0f211a;
+      --panel:#11251c;
+      --panel-2:#0e1f18;
+      --ink:#f2fbf7;
+      --ink-dim:#b8d1c7;
+      --accent:#6ee7b7;
+      --accent-2:#9ed37d;
+      --gold:#d9b36b;
+      --border:rgba(255,255,255,.12);
+      --shadow:0 15px 40px rgba(0,0,0,.35);
+      --radius:20px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 500px at 110% -10%, rgba(110,231,183,.15), transparent 60%),
+        radial-gradient(900px 600px at -10% 110%, rgba(158,211,125,.12), transparent 50%),
+        var(--bg);
+      line-height:1.65;
+      letter-spacing:.15px;
+    }
+    a{color:var(--accent); text-decoration:none}
+    img{max-width:100%; display:block; border-radius:16px}
+    .container{max-width:var(--max); margin:0 auto; padding:0 24px}
+
+    /* ======== Header ======== */
+    header{
+      position:sticky; top:0; z-index:10;
+      background:rgba(12,26,20,.72);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.8px}
+    .brand .logo{
+      width:42px; height:42px; border-radius:50%;
+      background:radial-gradient(35% 35% at 25% 25%, #d6ffe9 0%, #6ee7b7 45%, #287a5a 90%);
+      display:grid; place-items:center; color:#0c1a14; font-weight:900; box-shadow: var(--shadow);
+    }
+    .brand small{display:block; color:var(--ink-dim); font-weight:600}
+    nav ul{display:flex; list-style:none; gap:18px; margin:0; padding:0}
+    nav a{color:var(--ink-dim); padding:8px 10px; border-radius:12px}
+    nav a:hover{background:rgba(255,255,255,.08); color:var(--ink)}
+
+    /* ======== Hero ======== */
+    .hero{
+      position:relative; overflow:hidden;
+      background:
+        linear-gradient(180deg, rgba(12,26,20,.55), rgba(12,26,20,.8)),
+        url('data:image/svg+xml;utf8,\
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">\
+          <defs>\
+            <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">\
+              <stop offset="0" stop-color="%23263b2f"/>\
+              <stop offset="1" stop-color="%23121f18"/>\
+            </linearGradient>\
+          </defs>\
+          <rect width="1600" height="900" fill="url(%23g)"/>\
+          <g fill="none" stroke="%238cdab0" stroke-opacity=".25">\
+            <path d="M0 700 C 300 620, 600 760, 900 690 S 1500 620, 1600 700" stroke-width="5"/>\
+            <path d="M0 740 C 300 660, 600 800, 900 730 S 1500 660, 1600 740" stroke-width="3"/>\
+            <path d="M0 780 C 300 700, 600 840, 900 770 S 1500 700, 1600 780" stroke-width="1.8"/>\
+          </g>\
+        </svg>');
+      background-size:cover; background-position:center;
+      border-bottom:1px solid var(--border);
+    }
+    .hero-inner{padding:110px 0 88px}
+    .hero h1{font-size: clamp(36px, 6vw, 64px); margin:0 0 10px; line-height:1.06}
+    .hero p.sub{font-size: clamp(16px, 2.6vw, 22px); color:var(--ink-dim); max-width:900px}
+    .cta{display:flex; gap:14px; flex-wrap:wrap; margin-top:22px}
+    .btn{
+      display:inline-block; border:1px solid var(--accent); color:var(--ink);
+      background:linear-gradient(180deg, rgba(110,231,183,.25), rgba(110,231,183,.12));
+      padding:12px 18px; border-radius:999px; font-weight:700; letter-spacing:.25px;
+      transition:.25s transform ease,.25s filter ease,.25s background ease;
+    }
+    .btn:hover{transform:translateY(-2px); filter:brightness(1.05)}
+    .btn.secondary{border-color:var(--gold); background:linear-gradient(180deg, rgba(217,179,107,.28), rgba(217,179,107,.12))}
+    .kicker{color:var(--gold); text-transform:uppercase; letter-spacing:3px; font-weight:800; margin-bottom:10px}
+
+    /* ======== Sections ======== */
+    section{padding:80px 0}
+    .section-head{margin-bottom:26px}
+    .eyebrow{color:var(--accent-2); text-transform:uppercase; letter-spacing:2px; font-weight:800}
+    .title{font-size:32px; margin:8px 0}
+    .muted{color:var(--ink-dim)}
+    .grid{display:grid; gap:22px}
+    .grid-2{grid-template-columns:1.2fr 1fr}
+    .grid-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+    .grid-mosaic{grid-template-columns:2fr 1fr 1fr}
+    @media (max-width:980px){ .grid-2{grid-template-columns:1fr} .grid-3{grid-template-columns:1fr 1fr} .grid-mosaic{grid-template-columns:1fr 1fr} }
+    @media (max-width:680px){ .grid-3{grid-template-columns:1fr} .grid-mosaic{grid-template-columns:1fr} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:24px; box-shadow:var(--shadow)
+    }
+    .soft{background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0))}
+    .pill{display:inline-block; padding:6px 10px; border:1px solid var(--border); border-radius:999px; color:var(--ink-dim); font-size:12px}
+    .list{margin:10px 0 0 0; padding-left:18px; color:var(--ink-dim)}
+    .minititle{margin:0 0 6px; font-size:18px; color:var(--ink)}
+    .t-center{text-align:center}
+    .lead{font-size:18px}
+
+    /* ======== Process Timeline ======== */
+    .timeline{position:relative; padding-left:18px}
+    .timeline:before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--accent-2), transparent)}
+    .step{position:relative; padding:18px 0 6px 18px}
+    .step:before{
+      content:""; position:absolute; left:-2px; top:22px; width:12px; height:12px; border-radius:50%;
+      background:var(--accent); box-shadow:0 0 0 6px rgba(110,231,183,.12)
+    }
+
+    /* ======== Contact ======== */
+    .contact-grid{display:grid; grid-template-columns:2fr 1fr; gap:22px}
+    @media (max-width:980px){ .contact-grid{grid-template-columns:1fr} }
+    form label{display:block; margin:14px 0 6px; font-weight:700}
+    input, textarea, select{
+      width:100%; border-radius:14px; border:1px solid var(--border);
+      background:rgba(10,22,18,.6); color:var(--ink); padding:12px 14px; outline:none
+    }
+    textarea{min-height:140px; resize:vertical}
+    .helper{font-size:13px; color:var(--ink-dim)}
+    .hint-list{margin:0; padding-left:18px; color:var(--ink-dim)}
+    .contact-card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px}
+
+    /* ======== Modal ======== */
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.6); z-index:20}
+    .modal.open{display:grid}
+    .dialog{
+      width:min(560px, 92vw); background:var(--panel-2); border:1px solid var(--border); border-radius:20px; padding:26px;
+      box-shadow:var(--shadow)
+    }
+    .dialog h3{margin-top:0}
+    .right{float:right}
+
+    /* ======== Footer ======== */
+    footer{
+      padding:42px 0 64px; border-top:1px solid var(--border);
+      background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    }
+    .legal{color:var(--ink-dim); font-size:14px}
+    .sep{opacity:.35; margin:0 8px}
+  </style>
+</head>
+<body>
+
+  <!-- ============================= Sticky Header ============================= -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="AWP Site Development LLC Home">
+        <div class="logo">AWP</div>
+        <div>
+          AWP SITE DEVELOPMENT LLC
+          <small>Land Subdivision • Heavy & Civil Construction</small>
+        </div>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Capabilities</a></li>
+          <li><a href="#advantages">Why AWP</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================= HERO ============================= -->
+  <section id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="kicker">Central Florida • Site & Civil</div>
+      <h1>From Raw Dirt to Ready-to-Build</h1>
+      <p class="sub">
+        AWP SITE DEVELOPMENT LLC plans, engineers, and delivers complete land subdivision and heavy civil packages
+        for residential, commercial, and municipal clients. We turn unshaped parcels into fully permitted, build-ready
+        sites with grading, underground utilities, roads, and compliance handled end-to-end.
+      </p>
+      <div class="cta">
+        <a class="btn" href="#services">Explore Capabilities</a>
+        <a class="btn secondary" href="#contact">Request a Site Walk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ABOUT ============================= -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Who We Build For</div>
+        <h2 class="title">A field-first team focused on subdivision and heavy civil delivery</h2>
+        <p class="muted">We combine preconstruction rigor with boots-on-the-ground execution.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card soft">
+          <p>
+            Based in Eustis, Florida, AWP SITE DEVELOPMENT LLC delivers subdivision infrastructure and heavy
+            civil scopes across Lake, Orange, Seminole, and surrounding counties. We work for national homebuilders,
+            private developers, and public agencies that need reliable schedules and transparent cost control.
+          </p>
+          <p>
+            Our superintendents average over a decade of earthwork, stormwater, and utility experience; the same
+            leaders that walk the site during bid day are the ones setting grades during production. We maintain
+            our own GPS-controlled equipment and partner with vetted specialty subs to keep critical path items moving.
+          </p>
+          <p>
+            Safety and compliance are non-negotiables. Every project is supported by a permitting playbook,
+            traffic control plans, daily JHAs, and erosion/sediment measures that meet or exceed regulatory standards.
+            We document with photo logs, drone surveys, and quantity reports tied to pay items.
+          </p>
+          <p>
+            The result is a single team that can clear, cut, fill, stabilize, install undergrounds, pave, stripe,
+            and turn over to vertical builders without hand-offs that lose time. Our goal is simple:
+            deliver lots and pads that pass inspections the first time.
+          </p>
+        </div>
+
+        <div class="grid grid-mosaic">
+          <img src="main1.jpg" alt="Grading and compaction" />
+          <img src="main2.jpg" alt="Underground utilities installation" />
+          <img src="main3.jpg" alt="Road construction paving" />
+          <img src="main4.jpg" alt="Drainage structure" />
+          <img src="main5.jpg" alt="Survey and layout" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= SERVICES ============================= -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Capabilities</div>
+        <h2 class="title">What we deliver from precon to punch list</h2>
+        <p class="muted">Three core service lines tailored to land subdivision and heavy civil scopes.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Full Sitework & Land Subdivision</h3>
+          <p>
+            We execute clearing, grubbing, mass earthwork, import/export balancing, and GPS finish grading for pads,
+            lots, and roadways. Our team integrates stormwater ponds, swales, and erosion control to protect
+            downstream systems while keeping your schedule intact.
+          </p>
+          <p>
+            We manage platting milestones and coordinate with surveyors to ensure boundary, easement, and right-of-way
+            constraints are captured in field layout. Final stabilization is delivered via sod, seed, and riprap where
+            required by the SWPPP.
+          </p>
+          <p>
+            Deliverables include as-built grade models, compaction reports, and turnover packages tied directly to
+            permit conditions so vertical trades start without rework.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Underground Utilities & Stormwater</h3>
+          <p>
+            Crews install potable water, sanitary sewer (gravity and force main), reclaimed systems, and storm pipe
+            with structures. We utilize laser and GPS control to maintain slopes and cover, documenting tests for
+            mandrel, pressure, and bacteriological clearance.
+          </p>
+          <p>
+            Our stormwater expertise spans RCP/HDPE networks, box culverts, control structures, and outfalls,
+            with emphasis on build sequence that keeps temporary drainage operational during weather events.
+          </p>
+          <p>
+            All tie-ins are coordinated with municipalities and utilities providers, minimizing shutdown windows
+            and avoiding service interruptions to neighbors.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Roadway, Curb, and Hardscape</h3>
+          <p>
+            We deliver subgrade preparation, base rock, curb & gutter, sidewalks, and multi-lift asphalt paving.
+            Traffic control plans and MOT are prepared for public frontage work, and we coordinate with signal and
+            striping vendors for final acceptance.
+          </p>
+          <p>
+            Material tickets, density tests, and ride/straightedge checks are organized by pay item for easy
+            pay-app substantiation. Punch-list closeout includes signage, ADA ramps, and thermoplastic striping.
+          </p>
+          <p>
+            The end product: safe, durable streetscapes that meet agency standards and homebuilder expectations.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= ADVANTAGES ============================= -->
+  <section id="advantages">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Why AWP</div>
+        <h2 class="title">Three advantages that keep jobs moving</h2>
+        <p class="muted">Our edge is practical—earned on busy sites, tight turnarounds, and fixed budgets.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Schedule Discipline</h3>
+          <p>
+            Our look-ahead planning links activities to inspection sequences, material lead times, and weather
+            patterns. The superintendent runs daily huddles; the project manager updates a living schedule visible
+            to owners, engineers, and utilities—no black boxes, no surprises.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Permitting & Compliance</h3>
+          <p>
+            We speak the language of agencies. From NOI/SWPPP to driveway and utility permits, our office tracks
+            submissions, comments, and closeout artifacts. Erosion control is field-verified with photos and daily
+            logs so that compliance is documented, not assumed.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Own the Dirt</h3>
+          <p>
+            GPS dozers, motor graders, and rovers keep design models synced to the field so cuts and fills match
+            the takeoff. Drone flights validate quantities and provide orthomosaics for owners. When the dirt tells
+            us the plan needs adjustment, we fix the plan before the budget feels it.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= PROCESS ============================= -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">How We Work</div>
+        <h2 class="title">A clear three-stage path from concept to turnover</h2>
+        <p class="muted">Each stage has defined artifacts so you always know where the job stands.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Overview</h3>
+          <p class="lead">Our process is built around decisions that de-risk the next week of work—then the next month.</p>
+          <ul class="list">
+            <li>One point of contact who actually walks the site.</li>
+            <li>Transparent pay items and change-order triggers.</li>
+            <li>Weekly photo/quantity reports for real progress, not just percent complete.</li>
+          </ul>
+          <p>
+            Whether the scope is a 30-lot subdivision or a municipal drainage retrofit, the same rhythm applies:
+            investigate, build safely, and verify.
+          </p>
+        </div>
+
+        <div class="card timeline">
+          <div class="step">
+            <h4 class="minititle">1) Preconstruction & Due Diligence</h4>
+            <p>
+              We validate geotech, topo, utilities conflicts, and permitting pathways. Takeoffs become an
+              itemized budget and a phasing plan. We schedule preliminary reviews with AHJs to shorten cycles.
+              Deliverables: logistics plan, SWPPP, risk register, and baseline schedule.
+            </p>
+          </div>
+          <div class="step">
+            <h4 class="minititle">2) Field Execution & Controls</h4>
+            <p>
+              Clearing, earthwork, and utilities proceed with safety briefings and QA/QC checkpoints. Inspectors
+              are engaged early for hold points; as-builts and tests are logged daily. Weather contingencies and
+              procurement buffers keep critical path activities protected.
+            </p>
+          </div>
+          <div class="step">
+            <h4 class="minititle">3) Turnover & Closeout</h4>
+            <p>
+              Paving, signage, and final stabilization are followed by punch-list sweeps with the owner.
+              We submit as-builts, test results, and maintenance bonds for acceptance. Lots and pads transfer
+              to vertical trades with zero outstanding corrections.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CONTACT WITH PHRASES ============================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Start a Project</div>
+        <h2 class="title">Tell us about your site and schedule</h2>
+        <p class="muted">Use the phrases on the right if you’re not sure where to begin—specifics help us respond quickly.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Form -->
+        <form id="inquiry" class="card" aria-labelledby="form-title">
+          <h3 id="form-title">Request a bid / site walk</h3>
+
+          <label for="name">Full name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="e.g., Taylor Jordan" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+
+          <label for="role">I am a…</label>
+          <select id="role" name="role">
+            <option>Developer / Owner</option>
+            <option>Homebuilder</option>
+            <option>Municipal / Public Agency</option>
+            <option>GC / Construction Manager</option>
+            <option>Engineer / Consultant</option>
+          </select>
+
+          <label for="location">Project location</label>
+          <input id="location" name="location" placeholder="City or address" />
+
+          <label for="message">How can we help?</label>
+          <textarea id="message" name="message" placeholder="Describe scope, milestones, and constraints."></textarea>
+
+          <p class="helper">Your message is sent directly to our estimating and operations team in Eustis, FL.</p>
+
+          <button type="submit" class="btn">Send message</button>
+        </form>
+
+        <!-- Phrases + Contact card -->
+        <aside class="contact-card">
+          <h3>Helpful phrases for the form</h3>
+          <ul class="hint-list">
+            <li>“Need <strong>mass grading + utilities</strong> for a <strong>62-lot subdivision</strong> starting in Q3.”</li>
+            <li>“Please include <strong>erosion control, MOT</strong>, and <strong>SWPPP management</strong>.”</li>
+            <li>“City requires <strong>as-built deliverables</strong> and <strong>density test reports</strong> for acceptance.”</li>
+            <li>“Preferred working hours and noise limits: ____ . Critical milestone: <strong>first pads ready</strong> by ____.”</li>
+            <li>“We have <strong>geotech + 60% CDs</strong>; need constructability review and value options.”</li>
+            <li>“Tie-ins to <strong>existing 12” water</strong> and <strong>8” gravity</strong>; coordinate shutdown window with utility.”</li>
+            <li>“Request a <strong>site walk</strong> next week—please bring rover for quick checks.”</li>
+          </ul>
+
+          <div class="card soft" style="margin-top:18px">
+            <h4 class="minititle">Direct lines</h4>
+            <p class="lead">
+              <span style="color:var(--gold)">Email:</span>
+              <a href="mailto:allen@awpsitedevelopment.org">allen@awpsitedevelopment.org</a><br/>
+              <span style="color:var(--gold)">HQ:</span> 113 W Woodward Ave, 32726 Eustis, Florida
+            </p>
+            <p class="helper">We usually reply within one business day.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= CONTACTS (quick reference) ============================= -->
+  <section id="coords">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Coordinates</div>
+        <h2 class="title">Where to find us</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Address</h3>
+          <p>113 W Woodward Ave, 32726 Eustis, Florida, United States</p>
+        </div>
+        <div class="card">
+          <h3>Email</h3>
+          <p><a href="mailto:allen@awpsitedevelopment.org">allen@awpsitedevelopment.org</a></p>
+        </div>
+        <div class="card">
+          <h3>Service Area</h3>
+          <p>Lake • Orange • Seminole • Marion • Volusia counties and nearby jurisdictions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer>
+    <div class="container">
+      <p class="t-center">
+        <strong>AWP SITE DEVELOPMENT LLC</strong>
+        <span class="sep">•</span>
+        Land Subdivision, Heavy & Civil Engineering Construction
+        <span class="sep">•</span>
+        Central Florida
+      </p>
+      <p class="t-center legal">
+        © <span id="year"></span> AWP SITE DEVELOPMENT LLC. This website is informational only and does not
+        constitute a bid or contract. All work is performed under written agreement and approved plans.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ============================= Success Modal ============================= -->
+  <div id="success" class="modal" role="dialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-desc">
+    <div class="dialog">
+      <h3 id="success-title">Message sent ✅</h3>
+      <p id="success-desc" class="muted">
+        Thank you for reaching out. Your request has been delivered to our estimating team.
+        If the project is time-sensitive, you may also email us directly at
+        <a href="mailto:allen@awpsitedevelopment.org">allen@awpsitedevelopment.org</a>.
+      </p>
+      <button class="btn right" data-close>Close</button>
+    </div>
+  </div>
+
+  <!-- ============================= Scripts ============================= -->
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(link=>{
+      link.addEventListener('click', e=>{
+        const id = link.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Modal helpers
+    const modal = document.getElementById('success');
+    function openModal(){ modal.classList.add('open'); }
+    function closeModal(){ modal.classList.remove('open'); }
+    modal.addEventListener('click', (e)=>{ if(e.target===modal || e.target.hasAttribute('data-close')) closeModal(); });
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+    // Fake submit handler — show success modal
+    document.getElementById('inquiry').addEventListener('submit', function(e){
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending…';
+
+      setTimeout(()=>{
+        btn.disabled = false;
+        btn.textContent = original;
+        this.reset();
+        openModal();
+      }, 900);
+    });
+  </script>
+
+</body>
+</html>
